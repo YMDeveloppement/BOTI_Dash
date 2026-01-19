@@ -27,7 +27,7 @@ optionChart.value = {
         opacity: 0.1,
 
     },
-    colors: ['#FF4560', '#008af3'],
+        colors: ['#f6b749' , '#008af3'],
 
     markers: {
         size: 5,
@@ -70,7 +70,7 @@ watch(props, (newVal, oldVal) => {
             opacity: 0.1,
 
         },
-        colors: ['#FF4560', '#008af3'],
+        colors: ['#008af3' , '#f6b749'],
 
         markers: {
             size: 5,

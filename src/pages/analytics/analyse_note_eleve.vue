@@ -115,6 +115,83 @@
 
   <!--  -->
   <!--  -->
+
+  <!-- coding  -->
+  <VCard class="pa-4 mt-4">
+    <VRow v-if="loaded">
+      <VCol cols="12" class="h-100" style="border-right: 1px solid gray">
+        <VContainer class="d-flex justify-space-between">
+          <h4>
+            Moyenne générale de l'élève par discipline :
+          </h4>
+          <VTooltip width="400px" location="start" text="La moyenne de l'élève (sur les évaluations passées) par matières.
+            Les évaluations pas encore passées ne sont pas prises en compte.">
+            <template #activator="{ props }">
+              <VIcon v-bind="props" size="28" icon="tabler-help">
+              </VIcon>
+            </template>
+          </VTooltip>
+        </VContainer>
+        <div class="pt-2" v-if="loaded && seriesDiscipline && hasDisciplineUnite">
+          <VueApexCharts height="400" type="radar" :series="seriesDiscipline" :options="chartOptionsDiscipline" />
+        </div>
+        <div v-else>
+          <div class="d-flex align-center justify-center">
+            <ImgEmpty style="height: 100px;"></ImgEmpty>
+          </div>
+          <div class="d-flex align-center justify-center">
+            <h5>Merci d'affecter la discipline des unités pour avoir les moyennes </h5>
+          </div>
+        </div>
+      </VCol>
+    </VRow>
+  </VCard>
+
+
+
+  <!--  -->
+  <VCard class="pa-4 mt-4">
+    <VRow v-if="loaded">
+      <VCol cols="6" class="h-100" style="border-right: 1px solid gray">
+        <VContainer class="d-flex justify-space-between">
+          <h4>
+            Moyenne générale de l'élève par unité :
+          </h4>
+          <VTooltip width="400px" location="start" text="La moyenne de l'élève (sur les évaluations passées) par matières.
+            Les évaluations pas encore passées ne sont pas prises en compte.">
+            <template #activator="{ props }">
+              <VIcon v-bind="props" size="28" icon="tabler-help">
+              </VIcon>
+            </template>
+          </VTooltip>
+        </VContainer>
+
+        <div class="pt-2">
+          <VueApexCharts v-if="loaded" height="400" type="radar" :series="series1" :options="chartOptions1" />
+        </div>
+      </VCol>
+      <VCol cols="6" class="h-100">
+        <VContainer class="d-flex justify-space-between">
+          <h4>
+            Moyenne d'élève par unité / évaluation :
+          </h4>
+          <VTooltip width="400px" location="start" text="La note de l'élève par matière et évaluation. Choisissez une évaluation sur le liste pour afficher les
+          notes">
+            <template #activator="{ props }">
+              <VIcon v-bind="props" size="28" icon="tabler-help">
+              </VIcon>
+            </template>
+          </VTooltip>
+        </VContainer>
+        <div style="width: 80%; margin: auto" class="py-3">
+          <VSelect v-model="typeEval" :items="typeEvals" label="Evaluation" />
+        </div>
+        <div v-if="loaded && rendeRadar">
+          <ChartRadarCC v-if="rendeRadar" :dataChart="series2" :labelsChart="chartOptions2" />
+        </div>
+      </VCol>
+    </VRow>
+  </VCard>
   <!--  -->
   <VCard class="pa-4 mt-6">
     <VRow class="mb-3">
@@ -193,82 +270,6 @@
     <div v-else class="pa-6 text-center">
       <VProgressCircular indeterminate />
     </div>
-  </VCard>
-  <!-- coding  -->
-  <VCard class="pa-4 mt-4">
-    <VRow v-if="loaded">
-      <VCol cols="12" class="h-100" style="border-right: 1px solid gray">
-        <VContainer class="d-flex justify-space-between">
-          <h4>
-            Moyenne générale de l'élève par discipline :
-          </h4>
-          <VTooltip width="400px" location="start" text="La moyenne de l'élève (sur les évaluations passées) par matières.
-            Les évaluations pas encore passées ne sont pas prises en compte.">
-            <template #activator="{ props }">
-              <VIcon v-bind="props" size="28" icon="tabler-help">
-              </VIcon>
-            </template>
-          </VTooltip>
-        </VContainer>
-        <div class="pt-2" v-if="loaded && seriesDiscipline && hasDisciplineUnite">
-          <VueApexCharts height="400" type="radar" :series="seriesDiscipline" :options="chartOptionsDiscipline" />
-        </div>
-        <div v-else>
-          <div class="d-flex align-center justify-center">
-            <ImgEmpty style="height: 100px;"></ImgEmpty>
-          </div>
-          <div class="d-flex align-center justify-center">
-            <h5>Merci d'affecter la discipline des unités pour avoir les moyennes </h5>
-          </div>
-        </div>
-      </VCol>
-    </VRow>
-  </VCard>
-
-
-
-  <!--  -->
-  <VCard class="pa-4 mt-4">
-    <VRow v-if="loaded">
-      <VCol cols="6" class="h-100" style="border-right: 1px solid gray">
-        <VContainer class="d-flex justify-space-between">
-          <h4>
-            Moyenne générale de l'élève par unité :
-          </h4>
-          <VTooltip width="400px" location="start" text="La moyenne de l'élève (sur les évaluations passées) par matières.
-            Les évaluations pas encore passées ne sont pas prises en compte.">
-            <template #activator="{ props }">
-              <VIcon v-bind="props" size="28" icon="tabler-help">
-              </VIcon>
-            </template>
-          </VTooltip>
-        </VContainer>
-
-        <div class="pt-2">
-          <VueApexCharts v-if="loaded" height="400" type="radar" :series="series1" :options="chartOptions1" />
-        </div>
-      </VCol>
-      <VCol cols="6" class="h-100">
-        <VContainer class="d-flex justify-space-between">
-          <h4>
-            Moyenne d'élève par unité / évaluation :
-          </h4>
-          <VTooltip width="400px" location="start" text="La note de l'élève par matière et évaluation. Choisissez une évaluation sur le liste pour afficher les
-          notes">
-            <template #activator="{ props }">
-              <VIcon v-bind="props" size="28" icon="tabler-help">
-              </VIcon>
-            </template>
-          </VTooltip>
-        </VContainer>
-        <div style="width: 80%; margin: auto" class="py-3">
-          <VSelect v-model="typeEval" :items="typeEvals" label="Evaluation" />
-        </div>
-        <div v-if="loaded && rendeRadar">
-          <ChartRadarCC v-if="rendeRadar" :dataChart="series2" :labelsChart="chartOptions2" />
-        </div>
-      </VCol>
-    </VRow>
   </VCard>
   <!-- chart table 1 -->
   <VCard class="mt-4 pa-6">
@@ -758,7 +759,7 @@ async function note_moy_eleve() {
           opacity: 0.1,
 
         },
-        colors: ['#FF4560', '#008af3'],
+        colors: ['#f6b749','#008af3'],
 
         markers: {
           size: 5,
@@ -792,7 +793,7 @@ async function note_moy_eleve() {
           opacity: 0.1,
 
         },
-        colors: ['#FF4560', '#008af3'],
+        colors: ['#008af3','#f6b749'],
 
         markers: {
           size: 5,
@@ -825,6 +826,7 @@ async function note_moy_eleve() {
         'moys': {},
         'all': res.data.maxMinMoyUnite
       }
+
       console.log('classeMoy', classeMoy.value)
 
       for (let [key, value] of Object.entries(res.data.uniteLabelKey)) {
