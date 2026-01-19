@@ -1,0 +1,46 @@
+<!-- eslint-disable sonarjs/no-unused-collection -->
+<script setup>
+import { getDonutChartConfigPro } from '@core/libs/apex-chart/donutConfig'
+import { ref, watch } from 'vue'
+import VueApexCharts from 'vue3-apexcharts'
+import { useTheme } from 'vuetify'
+
+
+const props = defineProps({
+  data: {
+    type: null,
+    required: true,
+  },
+  labels: {
+    type: null,
+    required: true,
+  },
+})
+
+const mychart = ref()
+const loaded = ref(true)
+const vuetifyTheme = useTheme()
+const expenseRationChartConfig = computed(() => getDonutChartConfigPro(vuetifyTheme.current.value , labels.value ))
+
+const data = ref(props.data)
+const labels = ref(props.labels)
+
+console.log('oooooooo',[data.value  , labels.value ])
+
+watch(()=>props.data , (newVal , oldVal) => {
+  loaded.value = false
+  loaded.value = true
+
+})
+</script>
+
+<template>
+  <VueApexCharts
+    v-if="loaded == true"
+    ref="mychart"
+    type="donut"
+    height="410"
+    :options="expenseRationChartConfig"
+    :series="props.data"
+  />
+</template>
